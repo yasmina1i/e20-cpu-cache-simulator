@@ -114,7 +114,7 @@ These commands create two executables, `sim` and `simcache`, in the repository r
 Execute an E20 machine-language program:
 
 ```bash
-./sim tests/loop3.bin
+./sim tests/cpu/loop3.bin
 ```
 
 The simulator prints the final processor state, including register values, the program counter, and memory contents.
@@ -124,13 +124,13 @@ The simulator prints the final processor state, including register values, the p
 Execute a program with an L1 cache:
 
 ```bash
-./simcache tests/test.bin --cache 2,1,2
+./simcache tests/cache/test.bin --cache 2,1,2
 ```
 
 Execute a program with both L1 and L2 caches:
 
 ```bash
-./simcache tests/test.bin --cache 2,1,1,8,4,2
+./simcache tests/cache/test.bin --cache 2,1,1,8,4,2
 ```
 
 The cache configuration uses the following format:
