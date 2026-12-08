@@ -6,7 +6,7 @@ Developed in two stages: first implementing the CPU simulator, then extending it
 
 ## Features
 
-### 1. CPU Simulation (`sim.cpp`)
+### 1. CPU Simulation (`src/sim.cpp`)
 
 Simulates the execution of E20 machine-language programs, including:
 
@@ -17,7 +17,7 @@ Simulates the execution of E20 machine-language programs, including:
 - **Processor state management:** Maintains eight general-purpose registers and the program counter.
 - **Execution results:** Outputs final register values, program counter state, and a memory dump.
 
-### 2. Cache Simulation (`simcache.cpp`)
+### 2. Cache Simulation (`src/simcache.cpp`)
 
 Extends the CPU simulator with a configurable cache subsystem that tracks memory access behavior during program execution.
 
@@ -69,6 +69,23 @@ For memory writes, the simulator applies a write-through, write-allocate policy.
 
 The cache subsystem models access behavior rather than physical hardware or actual CPU performance improvements.
 
+## Project Structure
+
+```text
+e20-cpu-cache-simulator/
+├── README.md
+├── src/
+│   ├── sim.cpp
+│   └── simcache.cpp
+├── tests/
+├── docs/
+└── .gitignore
+```
+
+- `src/` contains both C++ implementations.
+- `tests/` contains permitted test programs and expected outputs.
+- `docs/` contains supplemental architecture documentation, if included.
+
 ## Getting Started
 
 ### Prerequisites
@@ -78,24 +95,26 @@ The cache subsystem models access behavior rather than physical hardware or actu
 
 ### Compilation
 
-Compile the CPU simulator:
+From the repository's root directory, compile the CPU simulator:
 
 ```bash
-g++ -std=c++11 -Wall -o sim sim.cpp
+g++ -std=c++11 -Wall -o sim src/sim.cpp
 ```
 
 Compile the cache simulator:
 
 ```bash
-g++ -std=c++11 -Wall -o simcache simcache.cpp
+g++ -std=c++11 -Wall -o simcache src/simcache.cpp
 ```
+
+These commands create two executables, `sim` and `simcache`, in the repository root.
 
 ### Running the CPU Simulator
 
 Execute an E20 machine-language program:
 
 ```bash
-./sim program.bin
+./sim tests/loop3.bin
 ```
 
 The simulator prints the final processor state, including register values, the program counter, and memory contents.
@@ -105,13 +124,13 @@ The simulator prints the final processor state, including register values, the p
 Execute a program with an L1 cache:
 
 ```bash
-./simcache program.bin --cache 2,1,2
+./simcache tests/test.bin --cache 2,1,2
 ```
 
 Execute a program with both L1 and L2 caches:
 
 ```bash
-./simcache program.bin --cache 2,1,1,8,4,2
+./simcache tests/test.bin --cache 2,1,1,8,4,2
 ```
 
 The cache configuration uses the following format:
@@ -125,6 +144,8 @@ Or, for two cache levels:
 ```text
 --cache L1size,L1associativity,L1blocksize,L2size,L2associativity,L2blocksize
 ```
+
+The example commands assume the corresponding machine-code files are available in the `tests/` directory.
 
 ### Example Cache Output
 
