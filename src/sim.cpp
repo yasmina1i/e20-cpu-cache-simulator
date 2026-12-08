@@ -122,12 +122,12 @@ int main(int argc, char *argv[]) {
         cerr << "Can't open file "<<filename<<endl;
         return 1;
     }
-    // TODO: your code here. Load f and parse using load_machine_code
+    // Load f and parse using load_machine_code
     unsigned mem[8192] = {0};
     load_machine_code(f, mem);
     unsigned pc = 0;
     unsigned regs[8] = {0};
-    // TODO: your code here. Do simulation.
+    // Do simulation.
     while((mem[pc] - (2 << 13) != pc) & (mem[pc] != 0)) {
         int instr = mem[pc];
         int opcode = (instr >> 13) & 7;
@@ -220,8 +220,7 @@ int main(int argc, char *argv[]) {
         regs[0] = 0;
     }
 
-    // TODO: your code here. print the final state of the simulator before ending, using print_state
+    // print the final state of the simulator before ending
     print_state(pc, regs, mem, 128);
     return 0;
 }
-//ra0Eequ6ucie6Jei0koh6phishohm9
