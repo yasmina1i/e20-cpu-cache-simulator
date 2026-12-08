@@ -10,7 +10,6 @@
 #include <cstdint>
 
 using namespace std;
-// constants provided in project 1
 size_t const static NUM_REGS = 8;
 size_t const static MEM_SIZE = 1<<13;
 size_t const static REG_SIZE = 1<<16;
@@ -409,7 +408,7 @@ int main(int argc, char *argv[]) {
             int L1size = parts[0];
             int L1assoc = parts[1];
             int L1blocksize = parts[2];
-            // TODO: execute E20 program and simulate one cache here
+            //execute E20 program and simulate one cache here
             
             // creating L1 cache
             L1 = new Cache(L1size, L1assoc, L1blocksize, "L1");
@@ -425,7 +424,7 @@ int main(int argc, char *argv[]) {
             int L2size = parts[3];
             int L2assoc = parts[4];
             int L2blocksize = parts[5];
-            // TODO: execute E20 program and simulate two caches here
+            // execute E20 program and simulate two caches here
 
             // creating L1 & L2 caches
             L1 = new Cache(L1size, L1assoc, L1blocksize, "L1");
@@ -446,4 +445,3 @@ int main(int argc, char *argv[]) {
 
     return 0;
 }
-//ra0Eequ6ucie6Jei0koh6phishohm9
